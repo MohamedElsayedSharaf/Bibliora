@@ -15,11 +15,9 @@ const CreateBooks = () => {
 
   const handleSaveBook = () => {
     const newBook = { title, author, publishYear };
-
     setLoading(true);
-
     axios
-      .post("http://localhost:5000/books", newBook)
+      .post("http://localhost:3000/books", newBook)
       .then(() => {
         setLoading(false);
         navigate("/");

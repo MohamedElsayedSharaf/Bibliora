@@ -1,43 +1,29 @@
 import express from "express";
 import cors from "cors";
-import { mongoDbURL, PORT } from "./config/config.js";
+import dotenv from "dotenv";
 import mongoose from "mongoose";
 import booksRoute from "./routes/booksRoute.js";
+import registerRoute from "./routes/registerRoute.js";
+import loginRoute from "./routes/loginRoute.js";
+
+dotenv.config();
 
 const app = express();
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
-  }),
-);
-
 app.use(express.json());
-
 app.use(cors());
 
 app.use("/books", booksRoute);
-const startServer = () => {
-  try {
-    app.listen(PORT, () => {
-      console.log(`🚀 Server is running on http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error(`❌ Failed to start server:$`, error.message);
-    process.exit(1);
-  }
-};
-startServer();
+app.use("/auth", registerRoute);
+app.use("/auth", loginRoute);
+
 mongoose
-  .connect(mongoDbURL)
+  .connect(process.env.MONGO_URL)
   .then(() => {
-    app.listen(PORT, () => {
-      console.log("Database connected successfully");
-      console.log(`🚀 Server is running on http://localhost:${PORT}`);
+    app.listen( 3000, () => {
+      console.log("✅ Database connected");
+      console.log(`Server is running on port ${process.env.PORT || 3000} 🚀`);
     });
-  })
-  .catch((error) => {
-    console.error("❌ Failed to connect to MongoDB:", error.message);
-    process.exit(1);
+  }).catch((err) => {
+    console.error("❌ Database connection failed:", err.message);
   });
+

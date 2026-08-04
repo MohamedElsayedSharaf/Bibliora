@@ -15,7 +15,7 @@ const EditBooks = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/books/${id}`)
+      .get(`http://localhost:3000/books/${id}`)
       .then((res) => {
         setAuthor(res.data.author);
         setTitle(res.data.title);
@@ -35,7 +35,7 @@ const EditBooks = () => {
     setLoading(true);
 
     axios
-      .put(`http://localhost:5000/books/${id}`, newBook)
+      .put(`http://localhost:3000/books/${id}`, newBook)
       .then(() => {
         setLoading(false);
         navigate("/");

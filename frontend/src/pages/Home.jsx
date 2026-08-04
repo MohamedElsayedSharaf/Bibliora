@@ -11,6 +11,7 @@ import {
 } from "react-icons/md";
 import BooksTable from "../components/Home/BooksTable";
 import Pagination from "../components/Home/Pagination";
+import Navbar from "../components/Navbar";
 
 const Home = () => {
   const [books, setBooks] = useState([]);
@@ -20,7 +21,7 @@ const Home = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/books?page=${page}&limit=5`)
+      .get(`http://localhost:3000/books?page=${page}&limit=5`)
       .then((res) => {
         setBooks(res.data.data);
         setTotalPages(res.data.totalPages);
@@ -33,6 +34,8 @@ const Home = () => {
   }, [page]);
 
   return (
+    <>
+      <Navbar />
     <div className="px-4 sm:px-6 lg:px-8 py-8 ">
       <div className="max-w-7xl px-4 sm:px-6 lg:px-8 py-8 mx-auto bg-white/85 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30">
         {/* Header */}
@@ -91,6 +94,7 @@ const Home = () => {
         )}
       </div>
     </div>
+     </>
   );
 };
 
