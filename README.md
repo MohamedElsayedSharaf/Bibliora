@@ -2,8 +2,7 @@
 
 A modern **MERN Stack Book Management System** that allows users to manage their personal library with a clean, responsive, and intuitive interface.
 
-![Bibliora Screenshot](./screenshots/home.png)
-
+![Bibliora Screenshot](client/public/home.png)
 ---
 
 ## ✨ Features
@@ -54,7 +53,7 @@ Bibliora/
 
 > Displays all books with pagination and CRUD actions.
 
-![Home](./screenshots/home.png)
+![Home](client/public/home.png)
 
 ---
 
@@ -121,7 +120,7 @@ http://localhost:5173
 The backend will run on:
 
 ```
-http://localhost:5000
+http://localhost:3000
 ```
 
 ---
